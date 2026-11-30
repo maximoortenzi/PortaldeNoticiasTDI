@@ -1,0 +1,673 @@
+/* =========================================================
+   Portal de noticias — hoja de estilos
+   ---------------------------------------------------------
+   Índice:
+   1. Variables y tema
+   2. Base
+   3. Utilidades
+   4. Header
+   5. Cotización del dólar
+   6. Noticias (home)
+   7. Login
+   8. Panel de administración
+   9. Toast
+   10. Responsive y accesibilidad
+   ========================================================= */
+
+/* ============ 1. Variables y tema ============ */
+
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #61707f;
+  --line: #dde3ea;
+  --accent: #1a5fd0;
+  --accent-suave: #e6efff;
+  --peligro: #b42318;
+  --radio: 10px;
+  --transicion: 150ms ease;
+}
+
+[data-theme="dark"] {
+  --bg: #0f1318;
+  --surface: #171c22;
+  --text: #e8edf3;
+  --muted: #9aa7b4;
+  --line: #2a323c;
+  --accent: #7aa7ff;
+  --accent-suave: #1b2a45;
+  --peligro: #ff7b72;
+}
+
+/* ============ 2. Base ============ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin-top: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ============ 3. Utilidades ============ */
+
+.contenedor {
+  width: min(1120px, 100% - 40px);
+  margin: 0 auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 36px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radio);
+  color: var(--muted);
+  text-align: center;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--peligro);
+  font-size: 0.85rem;
+}
+
+/* Botones */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--transicion), border-color var(--transicion),
+    color var(--transicion), background-color var(--transicion);
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-login {
+  padding: 6px 12px;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.btn-login:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.btn-secundario {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-secundario:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.btn-peligro {
+  border-color: var(--peligro);
+  background: transparent;
+  color: var(--peligro);
+}
+
+.btn-peligro:hover {
+  background: var(--peligro);
+  color: var(--surface);
+  opacity: 1;
+}
+
+.btn-chico {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* ============ 4. Header ============ */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.fecha {
+  margin: 0;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-tema {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-tema:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.marca {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+}
+
+.logo {
+  color: var(--text);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ============ 5. Cotización del dólar ============ */
+
+.dolar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dolar-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dolar-etiqueta {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dolar-aviso {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.dolar-cargando,
+.dolar-error {
+  color: var(--muted);
+}
+
+.btn-reintentar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ============ 6. Noticias (home) ============ */
+
+main.contenedor {
+  padding: 32px 0 56px;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.intro h1 {
+  margin-bottom: 4px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.intro p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+  gap: 20px;
+}
+
+.noticia {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  background: var(--surface);
+  transition: border-color var(--transicion);
+}
+
+.noticia:hover {
+  border-color: var(--accent);
+}
+
+.noticia-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.noticia-cuerpo {
+  padding: 16px 18px 20px;
+}
+
+.noticia-fecha {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.noticia-titulo {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.noticia-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ============ 7. Login ============ */
+
+.login-main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px 20px;
+  background: var(--bg);
+}
+
+.login-card {
+  width: min(400px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.login-card .logo {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 1.5rem;
+}
+
+.login-card h1 {
+  margin-bottom: 4px;
+  font-size: 1.4rem;
+}
+
+.login-card > p {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-suave);
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ayuda {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+
+.ayuda strong {
+  color: var(--text);
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+#form-login .btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ============ 8. Panel de administración ============ */
+
+/* Oculta el panel mientras se verifica la sesión. */
+body.verificando {
+  visibility: hidden;
+}
+
+.admin-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.admin-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+
+.admin-header .logo {
+  display: block;
+  font-size: 1.35rem;
+}
+
+.admin-sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.admin-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#usuario-activo {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.admin-main {
+  display: grid;
+  gap: 20px;
+  padding: 28px 0 56px;
+}
+
+.panel {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radio);
+  background: var(--surface);
+}
+
+.panel h2 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
+
+.panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-cabecera h2 {
+  margin: 0;
+}
+
+#form-noticia {
+  max-width: 600px;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.tabla-noticias {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.tabla-noticias th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tabla-noticias td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.tabla-noticias tr:last-child td {
+  border-bottom: 0;
+}
+
+.tabla-img {
+  width: 60px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.tabla-titulo {
+  display: block;
+  font-weight: 600;
+}
+
+.tabla-fecha {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.tabla-acciones {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla-acciones .btn + .btn {
+  margin-left: 6px;
+}
+
+/* ============ 9. Toast ============ */
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity var(--transicion), transform var(--transicion);
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ 10. Responsive y accesibilidad ============ */
+
+@media (max-width: 720px) {
+  .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acciones {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .marca {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .admin-header-inner {
+    align-items: flex-start;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* En pantallas chicas la cotización ocupa su propia fila. */
+  .dolar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
