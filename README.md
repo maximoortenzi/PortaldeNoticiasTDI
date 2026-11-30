@@ -8,8 +8,8 @@ El sitio tiene un **modo visitante** público y un **panel de administración** 
 
 ## Demo
 
-- **Sitio publicado:** _(completar con la URL de GitHub Pages)_
-- **Repositorio:** _(completar con la URL del repositorio)_
+- **Sitio publicado:** https://maximoortenzi.github.io/PortaldeNoticiasTDI/
+- **Repositorio:** https://github.com/maximoortenzi/PortaldeNoticiasTDI
 
 ## Tecnologías
 
