@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Panel de administración de Actualidad." />
+    <title>Panel | Actualidad</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <script src="js/config.js"></script>
+    <script>
+      (function () {
+        if (localStorage.getItem(App.CLAVES.TEMA) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+
+  <!-- "verificando" oculta el panel hasta confirmar la sesión
+       (ver App.auth.requerirAdmin en js/auth.js). -->
+  <body class="verificando">
+    <header class="admin-header">
+      <div class="contenedor admin-header-inner">
+        <div>
+          <a class="logo" href="index.html">Actualidad</a>
+          <p class="admin-sub">Panel de administración</p>
+        </div>
+
+        <div class="admin-acciones">
+          <span id="usuario-activo"></span>
+          <a class="btn btn-secundario" href="index.html">Ver sitio</a>
+          <button id="btn-salir" class="btn btn-peligro" type="button">
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="contenedor admin-main">
+      <section class="panel" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Agregar noticia</h2>
+
+        <form id="form-noticia" novalidate>
+          <input type="hidden" id="noticia-id" />
+
+          <label for="titulo">Título</label>
+          <input
+            id="titulo"
+            name="titulo"
+            type="text"
+            maxlength="120"
+            required
+          />
+
+          <label for="descripcion">Descripción</label>
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            rows="4"
+            maxlength="600"
+            required
+          ></textarea>
+
+          <label for="imagen">URL de la imagen</label>
+          <input
+            id="imagen"
+            name="imagen"
+            type="url"
+            placeholder="https://..."
+            required
+          />
+
+          <p id="error-form" class="error" role="alert" hidden></p>
+
+          <div class="form-acciones">
+            <button class="btn" type="submit" id="btn-guardar">
+              Guardar noticia
+            </button>
+            <button
+              class="btn btn-secundario"
+              type="button"
+              id="btn-cancelar"
+              hidden
+            >
+              Cancelar edición
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-tabla">
+        <div class="panel-cabecera">
+          <h2 id="titulo-tabla">
+            Noticias publicadas (<span id="contador">0</span>)
+          </h2>
+          <button id="btn-restaurar" class="btn btn-secundario" type="button">
+            Restaurar de ejemplo
+          </button>
+        </div>
+
+        <div class="tabla-contenedor">
+          <table class="tabla-noticias">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Noticia</th>
+                <th class="tabla-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
+
+        <p id="sin-noticias" class="vacio" hidden>
+          No hay noticias publicadas. Agregá la primera con el formulario.
+        </p>
+      </section>
+    </main>
+
+    <!-- Aviso flotante para confirmar acciones. -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data/seed.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </body>
+</html>
