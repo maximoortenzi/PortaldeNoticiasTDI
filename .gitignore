@@ -1,4 +1,8 @@
-/css
-/js
 css_inicial.md
 css_intermedio.md
+
+# Documentos de la cátedra y respaldos locales
+*.pdf
+legacy/
+assets/apuntes/video
+assets/redondos.jpg
