@@ -1,309 +1,93 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
-    <!-- ========================= -->
-    <!-- CLASE 1 - TALLER DE HTML  -->
-    <!-- ========================= -->
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Actualidad: noticias de ciencia, tecnología, cultura y deportes."
+    />
+    <title>Actualidad | Noticias</title>
 
-    <title>Proyecto Personal - Clase 1 HTML</title>
-    <link rel="icon" href="./media/favicon.png" type="image/png" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Configuración compartida + tema guardado.
+         Se aplica antes de pintar la página para evitar el
+         "flash" de tema claro cuando el usuario eligió oscuro. -->
+    <script src="js/config.js"></script>
+    <script>
+      (function () {
+        if (localStorage.getItem(App.CLAVES.TEMA) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
   </head>
 
   <body>
-    <!--
-    ============================================================
-    DESAFÍO DE LA CLASE 1
+    <header class="site-header">
+      <div class="contenedor header-top">
+        <p class="fecha" id="fecha"></p>
 
-    Tu objetivo NO es dejar este archivo igual.
-    Tu objetivo es transformarlo en un sitio sobre algo que te interese.
+        <div class="acciones">
+          <div
+            class="dolar"
+            id="dolar"
+            aria-live="polite"
+            aria-label="Cotización del dólar"
+          >
+            <span class="dolar-cargando">Cargando cotización…</span>
+          </div>
 
-    Puede ser:
-    - Un hobby (música, gaming, deporte, cocina, cine, autos, etc.)
-    - Un proyecto personal
-    - Tu banda favorita
-    - Tu equipo
-    - Tu emprendimiento
-    - Tu perfil personal
+          <button
+            id="btn-tema"
+            class="btn-tema"
+            type="button"
+            aria-pressed="false"
+          >
+            Modo oscuro
+          </button>
 
-    Regla principal:
-    Cambiá TODO el contenido por algo tuyo.
-    ============================================================
-    -->
+          <a class="btn btn-login" href="login.html">Ingresar</a>
+        </div>
+      </div>
 
-    <!-- ===================== -->
-    <!-- HEADER + NAVEGACIÓN   -->
-    <!-- ===================== -->
-    <header>
-      <nav>
-        <!--
-        ACTIVIDAD:
-        1. Cambiá los textos del menú.
-        2. Agregá o quitá secciones.
-        3. Hacé que los links apunten a secciones reales usando #id.
-        -->
-        <a href="#inicio">Inicio</a>
-        <a href="#sobre">Sobre el tema</a>
-        <a href="#lista">Top / Ranking</a>
-        <a href="#datos">Datos</a>
-        <a href="#multimedia">Multimedia</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <!--
-      ACTIVIDAD:
-      Cambiá este título por el nombre de tu sitio.
-      -->
-      <h1>Mi música</h1>
-
-      <!--
-      ACTIVIDAD:
-      Escribí una frase que describa de qué trata tu página.
-      -->
-      <p>Un sitio dedicado a mi música favorita.</p>
-
-      <hr />
+      <div class="contenedor marca">
+        <a href="index.html" class="logo">Actualidad</a>
+        <p class="tagline">Noticias de hoy</p>
+      </div>
     </header>
 
-</header>
-
-    <main>
-      <!-- ===================== -->
-      <!-- SECCIÓN INICIO        -->
-      <!-- ===================== -->
-      <section id="inicio">
-        <h2>Bienvenidos</h2>
-
-        <!--
-        ACTIVIDAD:
-        Presentá el tema de tu sitio.
-        Usá:
-        - <strong> para resaltar
-        - <em> para enfatizar
-        - <mark> para destacar
-        -->
-
-        <p>
-          Este sitio está dedicado a <strong>mi tema favorito</strong>. Acá voy
-          a compartir información, listas y contenido interesante.
-        </p>
-
-        <p>
-          Es un proyecto <em>personal</em> donde puedo practicar HTML y aprender
-          cómo se construye una página web desde cero.
-        </p>
+    <main class="contenedor">
+      <section class="intro" aria-labelledby="titulo-noticias">
+        <h1 id="titulo-noticias">Últimas noticias</h1>
+        <p>Actualidad, ciencia, tecnología y cultura.</p>
       </section>
 
-      <hr />
-
-      <!-- ===================== -->
-      <!-- SECCIÓN DESCRIPCIÓN   -->
-      <!-- ===================== -->
-      <section id="sobre">
-        <h2>Sobre este tema</h2>
-
-        <!--
-        ACTIVIDAD:
-        Escribí 2 o 3 párrafos explicando:
-        - Por qué te interesa
-        - Desde cuándo
-        - Qué lo hace especial
-        -->
-
-        <p>
-          Me interesa este tema porque es parte de mi vida y lo disfruto mucho.
-        </p>
-
-        <p>
-          Desde hace varios años empece a introducirme profundamente en el rock nacional. Pero este interes no nacio de un dia para el otro. Mi padre es un gran fan de la musica y de este genero en especial, lo que hizo que desde chico me haya crecido un pequeño interes.
-        </p>
-        <p>
-          Lo que lo hace especial para mi es la variedad de estilos e interpretaciones que existen dentro del rock nacional. Hay bandas y artistas para todos los gustos, desde el rock más clásico hasta el más alternativo. Además, las letras de las canciones suelen ser muy profundas y reflexivas, lo que me hace sentir identificado y conectado con la música. 
-          </p>
-          <p>
-          En mi caso, el rock "barrial" es el que mas me gusta, y mi banda favorita es "Patricio Rey y sus Redonditos de Ricota", una banda de rock argentino que se formó en la década de 1970. Me gusta mucho su estilo único y su enfoque en la poesía y la crítica social en sus letras. Para mí, el rock nacional es una parte fundamental de mi identidad musical y cultural.
-      </p>
-      </section>
-
-      <hr />
-
-      <!-- ===================== -->
-      <!-- SECCIÓN LISTAS        -->
-      <!-- ===================== -->
-      <section id="lista">
-        <h2>Mi Top 5 de Bandas</h2>
-
-        <!--
-        ACTIVIDAD:
-        Convertí esta sección en:
-        - Top 5 canciones
-        - Top 5 jugadores
-        - Top 5 películas
-        - Top 5 recetas
-        etc.
-        -->
-
-        <h3>Ranking personal</h3>
-        <ol>
-          <li>Patricio Rey y sus Redonditos de Ricota</li>
-          <li>Callejeros</li>
-          <li>Viejas Locas</li>
-          <li>La Vela Puerca</li>
-          <li>La Renga</li>
-        </ol>
-
-        <!--
-        ACTIVIDAD EXTRA:
-        Agregá una lista no ordenada con características o datos.
-        -->
-        <h3>Características</h3>
-        <ul>
-          <li>Característica 1</li>
-          <li>Característica 2</li>
-          <li>Característica 3</li>
-        </ul>
-      </section>
-
-      <hr />
-
-      <!-- ===================== -->
-      <!-- SECCIÓN TABLA         -->
-      <!-- ===================== -->
-      <section id="datos">
-        <h2>Datos organizados en tabla</h2>
-
-        <!--
-        ACTIVIDAD:
-        Transformá esta tabla en algo relacionado con tu tema.
-        Cambiá encabezados y contenido.
-        -->
-
-        <table border="1">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Banda</th>
-              <th>Año de formación</th>
-              <th>Tema favorito</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Patricio Rey y sus Redonditos de Ricota</td>
-              <td>1976</td>
-              <td>Jugetes Perdidos</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Callejeros</td>
-              <td>1995</td>
-              <td>Rocanroles sin Destino</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>Viejas Locas</td>
-              <td>1990</td>
-              <td>Una Vez Mas</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>La Vela Puerca</td>
-              <td>1995</td>
-              <td>Mi Semilla</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>La Renga</td>
-              <td>1988</td>
-              <td>Voy a Balilar a la Nave del Olvido</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <hr />
-
-      <!-- ===================== -->
-      <!-- SECCIÓN MULTIMEDIA    -->
-      <!-- ===================== -->
-      <section id="multimedia">
-        <h2>Multimedia</h2>
-
-        <!--
-        ACTIVIDAD:
-        1. Agregá una imagen relacionada con tu tema.
-        2. Cambiá el texto alternativo (alt).
-        3. Probá cambiar el width.
-        -->
-
-        <h3>Imagen</h3>
-        <img
-          src="./assets/redondos.jpg"
-          alt="Descripción de la imagen"
-          width="400"
-        />
-
-        <!--
-        ACTIVIDAD:
-        Agregá un enlace a un sitio real relacionado con tu tema.
-        -->
-
-        <h3>Enlace externo</h3>
-        <p>
-          Más información en
-          <a href="https://es.wikipedia.org/wiki/Rock_barrial" target="_blank">
-            este enlace
-          </a>
-        </p>
-
-      <hr />
-
-      <!-- ===================== -->
-      <!-- SECCIÓN FORMULARIO    -->
-      <!-- ===================== -->
-      <section id="contacto">
-        <h2>Contacto</h2>
-
-        <!--
-        ACTIVIDAD:
-        Adaptá este formulario a tu sitio.
-        Puede ser:
-        - "Recomendame una canción"
-        - "Sugerí una película"
-        - "Dejá tu opinión"
-        -->
-
-        <form action="#" method="post">
-          <label for="nombre">Nombre</label><br />
-          <input type="text" id="nombre" name="nombre" required />
-          <br /><br />
-
-          <label for="email">Email</label><br />
-          <input type="email" id="email" name="email" required />
-          <br /><br />
-
-          <label for="mensaje">Recomendame una cancion o banda</label><br />
-          <textarea id="mensaje" name="mensaje" rows="4"></textarea>
-          <br /><br />
-
-          <button type="submit">Enviar</button>
-        </form>
-      </section>
+      <!-- Acá se insertan las tarjetas generadas con JavaScript. -->
+      <section
+        id="lista-noticias"
+        class="grilla"
+        aria-live="polite"
+        aria-label="Listado de noticias"
+      ></section>
     </main>
 
-    <footer>
-      <hr />
-      <!--
-      ACTIVIDAD FINAL:
-      Personalizá el footer con:
-      - Tu nombre
-      - Año
-      - Redes sociales (usando <a>)
-      -->
-      <p>Creado por Maximo Ortenzi - 2026</p>
+    <footer class="site-footer">
+      <div class="contenedor">
+        <p>Actualidad · Trabajo práctico de Taller de Internet 1 · 2026</p>
+        <p><a href="login.html">Acceso para administradores</a></p>
+      </div>
     </footer>
+
+    <!-- Orden importante: primero los datos y las funciones,
+         y al final el script que inicializa esta página. -->
+    <script src="js/data/seed.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/dolar.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/home.js" defer></script>
   </body>
 </html>
